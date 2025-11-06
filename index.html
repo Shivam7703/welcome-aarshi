@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arshi Welcome</title>
+  <link rel="stylesheet" href="output.css">
+  <style>
+    body {
+      background: url('img/form-bg.jpg') no-repeat;
+      background-size: 100% 100%;
+    }
+    #note {
+      display: none;
+      white-space: pre-line;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+
+<body class="bg-[#030015] text-white min-h-screen">
+
+  <img src="img/ganesh.png" class="max-w-56 w-[20vw] mx-auto pt-8 mb-5" alt="Ganesh">
+  <header class="w-full text-center text-[#B4161B] md:text-2xl text-xl mantrafont font-extrabold">
+    ॐ श्री गणेशाय नमः
+  </header>
+
+  <form id="welcomeForm" class="mt-32 border border-yellow-900 rounded-xl mx-7 py-10 p-7">
+    <p class="text-lg font-semibold text-black mb-5">
+      कृपया अपना नाम दर्ज करें
+    </p>
+
+    <input 
+      type="text" 
+      id="name" 
+      placeholder="आपका नाम" 
+      class="p-3 border border-[#B4161B] rounded-lg w-full focus:ring-2 focus:ring-[#B4161B] transition"
+      required
+    >
+
+    <button 
+      type="submit" 
+      class="mt-7 w-full bg-[#B4161B] text-white py-3 rounded-lg text-lg font-medium hover:bg-zinc-800 transition">
+      सबमिट करें
+    </button>
+  </form>
+
+  <div id="note" class="mt-12 bg-white font-semibold mb-20 text-lg text-zinc-800 max-h-[60vh] border border-yellow-900 rounded-xl mx-7 p-7"></div>
+
+  <script>
+    const form = document.getElementById('welcomeForm');
+    const noteDiv = document.getElementById('note');
+    const nameInput = document.getElementById('name');
+
+    const messageTemplate = (name) => `नमस्ते ${name} जी,
+बरनवाल परिवार के वैवाहिक शुभ अवसर पर आपका हृदय से स्वागत एवं अभिनंदन।
+हमें आशा है कि आप सकुशल विवाह स्थल पर पहुँचे होंगे और आपकी यात्रा सुखद रही होगी।
+
+आपकी स्नेहपूर्ण उपस्थिति ने इस मंगलमय अवसर की शोभा और भी बढ़ा दी है।
+आपका यहाँ आना हमारे लिए सम्मान, सौभाग्य एवं अपार प्रसन्नता का विषय है।
+इस पावन मिलन में आपका आशीर्वाद, आपकी मुस्कान और आपका स्नेह हमारे इस दिन को यादगार बना रहे हैं।
+
+हम कामना करते हैं कि यह शुभ आयोजन आपके लिए आनंद, सौहार्द और आत्मीयता की भावनाओं से परिपूर्ण रहे।
+आपकी सहभागिता हमारे लिए सदैव अमूल्य रहेगी।
+
+आपका बहुत-बहुत धन्यवाद एवं हार्दिक आभार।
+शुभकामनाओं सहित,
+बरनवाल परिवार
+🙏🌸`;
+
+    function typeWriter(text, i = 0) {
+      if (i < text.length) {
+        noteDiv.innerHTML += text.charAt(i);
+        noteDiv.scrollTop = noteDiv.scrollHeight; // Auto-scroll to bottom
+        i++;
+        setTimeout(() => typeWriter(text, i), 25); // typing speed
+      }
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = nameInput.value.trim() || "अतिथि";
+      form.style.display = 'none';
+      noteDiv.style.display = 'block';
+      noteDiv.innerHTML = '';
+      typeWriter(messageTemplate(name));
+    });
+  </script>
+</body>
+
+</html>
